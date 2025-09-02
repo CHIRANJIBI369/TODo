@@ -1,0 +1,71 @@
+﻿@{
+    ViewData["Title"] = "Privacy Policy";
+}
+
+@* @model List<todo.Models.Todolist> *@
+@* @model todo.Models.Todolist *@
+@* <h1>@ViewData["Title"]</h1> *@
+
+@* <p>Use this page to detail your site's privacy policy.</p>
+
+<h1>Data from viewdata</h1>
+
+<h3>Task Title:</h3>@ViewData["Task"]
+<h3>Task Description:</h3>@ViewData["Description"]
+<h3>Task Status:</h3>@ViewData["Status"]
+
+<h3>Task Title:</h3>@ViewBag.Task1
+<h3>Task Description:</h3>@ViewBag.Description1
+<h3>Task Status:</h3>@ViewBag.Status1 *@ 
+
+<h1>Implememting Tag Helper</h1>
+<form asp-controller="Home" asp-action="Privacy" method="POST">
+    @* <label asp-for="Task"></label>
+    <input asp-for="Task"/>
+    <label asp-for="Description"></label>
+    <input asp-for="Description"/>
+    <label asp-for="status"></label>
+    <input asp-for="status"/> *@
+    @* @Html.EditorForModel() *@
+    @* <br><button type="submit">Add Task</button> *@
+
+    <form asp-controller="Home" asp-action="Privacy" method="POST">
+        <div class="form-group">
+            <label for="task">Task</label>
+            <input type="text" class="form-control" id="task" name="task" ariadescribedby="TaskHelp"
+                placeholder="Enter your task">
+        </div>
+        <div class="form-group">
+            <label for="description">Description</label>
+            <input type="text" class="form-control" id="description" name="description"
+                ariadescribedby="DescriptionHelp" placeholder="Enter description of your tasks">
+        </div>
+        <div class="form-group">
+            <label for="status">Status</label>
+            <input type="text" class="form-control" id="status" name="status" ariadescribedby="StatusHelp"
+                placeholder="Enter status of your task">
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</form>
+
+<h1>My Task Lists</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">Task</th>
+            <th scope="col">Description</th>
+            <th scope="col">Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var list in Model)
+        {
+            <tr>
+                <td>@list.Task</td>
+                <td>@list.Description</td>
+                <td>@list.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>
